@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ribbon Blooms</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f6f6f6}
+header{text-align:center;padding:16px;background:#6a1b9a;color:#fff}
+.grid{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.08);cursor:pointer}
+.card img{width:100%;height:180px;object-fit:cover}
+.card h3{font-size:14px;margin:8px}
+.price{margin:0 8px 12px;color:#e91e63;font-weight:bold}
+
+/* Popup */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);justify-content:center;align-items:center;z-index:999}
+.box{background:#fff;width:92%;max-width:520px;border-radius:12px;padding:14px}
+.box h2{margin:6px 0}
+.gallery{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.gallery img{height:90px;border-radius:8px}
+.qty{display:flex;align-items:center;gap:10px;margin:10px 0}
+.qty button{padding:6px 12px}
+.wa{display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold}
+.close{text-align:center;margin-top:8px;color:#555;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Ribbon Blooms</h1>
+  <p>Artificial Flower Bouquets</p>
+</header>
+
+<div class="grid">
+
+<!-- PRODUCT 1 -->
+<div class="card" onclick="openP(
+'Artificial Red Rose Ribbon Bouquet With Butterfly Decor',
+449,
+['images/p1-1.jpg','images/p1-2.jpg','images/p1-3.jpg']
+)">
+<img src="images/p1-1.jpg">
+<h3>Artificial Red Rose Ribbon Bouquet With Butterfly Decor</h3>
+<p class="price">₹449</p>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="card" onclick="openP(
+'Ribbon Blooms Bouquet – Baby Pink',
+249,
+['images/p2-1.jpg','images/p2-2.jpg','images/p2-3.jpg','images/p2-4.jpg']
+)">
+<img src="images/p2-1.jpg">
+<h3>Ribbon Blooms Bouquet – Baby Pink</h3>
+<p class="price">₹249</p>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="card" onclick="openP(
+'Artificial Red Rose Bouquet | Single Rose Elegant Gift',
+69,
+['images/p3-1.jpg','images/p3-2.jpg','images/p3-3.jpg']
+)">
+<img src="images/p3-1.jpg">
+<h3>Artificial Red Rose Bouquet | Single Rose Elegant Gift</h3>
+<p class="price">₹69</p>
+</div>
+
+<!-- PRODUCT 4 -->
+<div class="card" onclick="openP(
+'Artificial Purple Rose Bouquet',
+350,
+['images/p4-1.jpg','images/p4-2.jpg','images/p4-3.jpg']
+)">
+<img src="images/p4-1.jpg">
+<h3>Artificial Purple Rose Bouquet</h3>
+<p class="price">₹350</p>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="card" onclick="openP(
+'Artificial Blue Rose Bouquet',
+529,
+['images/p5-1.jpg','images/p5-2.jpg','images/p5-3.jpg']
+)">
+<img src="images/p5-1.jpg">
+<h3>Artificial Blue Rose Bouquet</h3>
+<p class="price">₹529</p>
+</div>
+
+<!-- PRODUCT 6 -->
+<div class="card" onclick="openP(
+'Single Pink Rose Bouquet | Premium Black Wrap',
+39,
+['images/p6-1.jpg','images/p6-2.jpg']
+)">
+<img src="images/p6-1.jpg">
+<h3>Single Pink Rose Bouquet | Premium Black Wrap</h3>
+<p class="price">₹39</p>
+</div>
+
+<!-- PRODUCT 7 -->
+<div class="card" onclick="openP(
+'Elegant Single Red Rose Bouquet | Premium Black',
+39,
+['images/p7-1.jpg','images/p7-2.jpg','images/p7-3.jpg','images/p7-4.jpg']
+)">
+<img src="images/p7-1.jpg">
+<h3>Elegant Single Red Rose Bouquet | Premium Black</h3>
+<p class="price">₹39</p>
+</div>
+
+<!-- PRODUCT 8 -->
+<div class="card" onclick="openP(
+'Single Purple Rose Bouquet | Premium Wrap',
+39,
+['images/p8-1.jpg','images/p8-2.jpg']
+)">
+<img src="images/p8-1.jpg">
+<h3>Single Purple Rose Bouquet | Premium Wrap</h3>
+<p class="price">₹39</p>
+</div>
+
+<!-- PRODUCT 9 -->
+<div class="card" onclick="openP(
+'Artificial Red Rose Bouquet With Butterfly Decor',
+339,
+['images/p9-1.jpg','images/p9-2.jpg','images/p9-3.jpg','images/p9-4.jpg','images/p9-5.jpg','images/p9-6.jpg','images/p9-7.jpg','images/p9-8.jpg','images/p9-9.jpg']
+)">
+<img src="images/p9-1.jpg">
+<h3>Artificial Red Rose Bouquet With Butterfly Decor</h3>
+<p class="price">₹339</p>
+</div>
+
+<!-- PRODUCT 10 -->
+<div class="card" onclick="openP(
+'Artificial Light Yellow Rose Bouquet | Premium Red Wrap',
+220,
+['images/p10-1.jpg','images/p10-2.jpg','images/p10-3.jpg']
+)">
+<img src="images/p10-1.jpg">
+<h3>Artificial Light Yellow Rose Bouquet | Premium Red Wrap</h3>
+<p class="price">₹220</p>
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="modal" id="modal">
+<div class="box">
+<h2 id="pname"></h2>
+<p id="pprice"></p>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="qty">
+<button onclick="q(-1)">-</button>
+<span id="qty">1</span>
+<button onclick="q(1)">+</button>
+</div>
+
+<a id="wa" class="wa" target="_blank">Order on WhatsApp</a>
+<div class="close" onclick="closeP()">Close</div>
+</div>
+</div>
+
+<script>
+let qty=1,name='',price=0;
+
+function openP(n,p,imgs){
+name=n;price=p;qty=1;
+document.getElementById('pname').innerText=n;
+document.getElementById('pprice').innerText='₹'+p;
+document.getElementById('qty').innerText=1;
+let g=document.getElementById('gallery');g.innerHTML='';
+imgs.forEach(i=>g.innerHTML+=`<img src="${i}">`);
+updateWA();
+document.getElementById('modal').style.display='flex';
+}
+
+function closeP(){
+document.getElementById('modal').style.display='none';
+}
+
+function q(v){
+qty=Math.max(1,qty+v);
+document.getElementById('qty').innerText=qty;
+updateWA();
+}
+
+function updateWA(){
+let msg=`Hello, I want to order:
+${name}
+Price: ₹${price}
+Quantity: ${qty}`;
+document.getElementById('wa').href=
+`https://wa.me/917518332603?text=${encodeURIComponent(msg)}`;
+}
+</script>
+
+</body>
+  </html>
